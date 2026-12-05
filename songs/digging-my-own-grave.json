@@ -1,0 +1,66 @@
+{
+  "id": "digging-my-own-grave",
+  "title": "Digging My Own Grave",
+  "artist": "Thrice",
+  "key": "La menor / Am",
+  "note": "Versión simplificada y por confirmar: la tablatura original lleva E7, Fmaj7, Am7/G y Dsus2/F#, aquí sustituidos por los acordes básicos.",
+  "sections": [
+    {
+      "name": "Estrofa",
+      "lines": [
+        [
+          "Am",
+          "E",
+          "F",
+          "E"
+        ],
+        [
+          "F",
+          "Em",
+          "F",
+          "E"
+        ],
+        [
+          "Am",
+          "E",
+          "F",
+          "E"
+        ]
+      ]
+    },
+    {
+      "name": "Estribillo",
+      "lines": [
+        [
+          "Dm",
+          "E",
+          "Am",
+          "F"
+        ],
+        [
+          "Dm",
+          "E",
+          "Am"
+        ],
+        [
+          "Dm",
+          "E",
+          "Am",
+          "G"
+        ],
+        [
+          "F",
+          "E"
+        ]
+      ]
+    },
+    {
+      "name": "Final",
+      "lines": [
+        [
+          "Am"
+        ]
+      ]
+    }
+  ]
+}

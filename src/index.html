@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es" data-palette="medianoche">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis acordes de piano</title>
+<style>
+/* Fuentes (Figtree y Young Serif) incrustadas por scripts/build.mjs */
+/*FONTS*/
+/* Layout: canciones a la izquierda, repertorio en el centro, acorde seleccionado con teclado a la derecha (fijo al hacer scroll). */
+:root{
+  --bg:#1c1411;
+  --panel:#271a15;
+  --panel2:#33231c;
+  --line:#4a362c;
+  --text:#f6e9d8;
+  --muted:#c9ae98;
+  --amber:#f4b04a;
+  --ember:#e2684f;
+  --ivory:#fbf2e2;
+  --ink:#2a1608;
+  --on-rh:#2a1608;
+  --on-lh:#ffffff;
+  --kb-bg:#140d0a;
+  --wk-stroke:#8a7160;
+  --bk:#2a1c15;
+  --bk-rh:#b86d0c;
+  --bk-lh:#b2402c;
+  --bk-stroke:#000;
+  --glow:#3a2419;
+  --tonic:#5fb7a8;
+  --on-tonic:#0d2a25;
+  --bk-tonic:#357a6e;
+  --display:'Young Serif',Georgia,'Times New Roman',serif;
+  --body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+
+/* Esquemas de color: cambian con data-palette en <html> */
+:root[data-palette="atardecer"]{--tonic:#8fc4e8;--on-tonic:#0c2233;--bk-tonic:#4f86ad;--bg:#1f1215;--panel:#2c1a1e;--panel2:#3a2227;--line:#55333a;--text:#f8e6e0;--muted:#cfa9a6;--amber:#ff9e7a;--ember:#c94c6a;--ivory:#fff1ea;--on-rh:#2b1008;--on-lh:#fff;--kb-bg:#150b0e;--wk-stroke:#8d6a68;--bk:#2a1a1d;--bk-rh:#c9633f;--bk-lh:#8f2a49;--glow:#4a2229}
+:root[data-palette="bosque"]{--tonic:#ef7f6a;--on-tonic:#2a0f0a;--bk-tonic:#b34a38;--bg:#121a14;--panel:#1b261e;--panel2:#25332a;--line:#38503f;--text:#eaf0e0;--muted:#a9bfa8;--amber:#e3b84f;--ember:#6fbf9a;--ivory:#f6f3e2;--on-rh:#2a1f05;--on-lh:#0d2a1d;--kb-bg:#0c120e;--wk-stroke:#7d8f78;--bk:#1d2a22;--bk-rh:#a8841c;--bk-lh:#3f8c6b;--glow:#233a2a}
+:root[data-palette="medianoche"]{--tonic:#b9e07a;--on-tonic:#1a2a05;--bk-tonic:#5c7a22;--bg:#0f1620;--panel:#172231;--panel2:#1f2d40;--line:#2e4057;--text:#e8eef6;--muted:#9fb2c8;--amber:#7cc8f0;--ember:#f0a35e;--ivory:#f4f7fb;--on-rh:#08202e;--on-lh:#2a1608;--kb-bg:#0a1018;--wk-stroke:#7788a0;--bk:#1a2636;--bk-rh:#3d8fb8;--bk-lh:#b86a1f;--glow:#1b3350}
+:root[data-palette="papel"]{--tonic:#2f8f83;--on-tonic:#ffffff;--bk-tonic:#1f6258;--bg:#f4ece0;--panel:#fffaf2;--panel2:#efe3d2;--line:#d8c7b0;--text:#2e2118;--muted:#7a6552;--amber:#e59a2f;--ember:#c8503a;--ivory:#fffdf8;--on-rh:#2a1608;--on-lh:#ffffff;--kb-bg:#e3d5c0;--wk-stroke:#a89580;--bk:#3a2a20;--bk-rh:#b9741a;--bk-lh:#9b3a28;--bk-stroke:#1a0f08;--glow:#fff6e6;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.45}
+body{background:radial-gradient(1200px 500px at 70% -10%,var(--glow) 0%,transparent 60%),var(--bg);min-height:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr) 460px;gap:28px;width:100%;padding:28px 24px 48px;align-items:start}
+header.brand{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:14px;min-width:0}
+.logo svg{flex:none}
+header.brand h1{font-family:var(--display);font-weight:400;font-size:clamp(1.4rem,3vw,2rem);margin:0;letter-spacing:.01em}
+.ver{align-self:flex-end;font-size:.78rem;font-weight:600;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);padding:1px 8px;white-space:nowrap}
+.hright{display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.autoplay{display:flex;align-items:center;gap:8px;font-size:.92rem;font-weight:600}
+.autoplay input{width:18px;height:18px;accent-color:var(--ember)}
+.theme{display:flex;align-items:center;gap:10px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.theme select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:0;padding:8px 12px;font:inherit;font-size:.92rem;letter-spacing:0;text-transform:none;font-weight:600}
+/* canciones */
+.songs{position:sticky;top:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.songs h2,.section-title{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0;font-weight:600}
+.songs input{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:0;padding:9px 12px;font:inherit}
+.songs input::placeholder{color:var(--muted)}
+.song-list{display:flex;flex-direction:column;gap:1px;list-style:none;margin:0;padding:0}
+.song-btn{width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:0;padding:5px 10px;display:flex;flex-direction:column;gap:0;line-height:1.25}
+.song-btn:hover{background:var(--panel)}
+.song-btn[aria-current="true"]{background:var(--panel2);font-weight:600}
+.song-btn b{font-weight:600;font-size:.92rem;order:-1}
+.song-btn .ar{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text)}
+
+#artistFilter{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:0;padding:9px 12px;font:inherit;font-weight:600}
+.artist-btn{align-self:flex-start;background:none;border:0;padding:0;font-family:var(--display);font-size:clamp(1.15rem,2vw,1.5rem);color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:5px}
+.artist-btn:hover{text-decoration-style:solid}
+/* canción */
+.song-head{display:flex;flex-direction:column;gap:6px;margin-bottom:22px}
+.song-head h2{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,3vw,2.4rem);margin:0;line-height:1.1}
+.song-head .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--muted)}
+.badge{background:var(--amber);color:var(--on-rh);font-weight:700;font-size:.85rem;border-radius:0;padding:3px 12px}
+.note-box{margin:8px 0 0;color:var(--muted);font-size:.9rem;max-width:62ch}
+.block{margin-bottom:30px}
+.section{margin-bottom:22px}
+.section h3{margin:0 0 10px;font-size:1.05rem;font-weight:600;display:flex;align-items:center;gap:10px}
+.rep{font-size:.75rem;font-weight:700;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);padding:1px 7px}
+.section h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.line{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-bottom:8px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:0;padding:10px 8px 9px;text-align:center;display:flex;flex-direction:column;gap:3px;min-width:0;transition:transform .12s,background .12s,border-color .12s}
+.chip:hover{background:var(--panel2);transform:translateY(-2px)}
+.chip .sym{font-family:var(--display);font-size:1.5rem;line-height:1.1}
+.chip .en{font-size:.78rem;font-weight:600;color:var(--amber);letter-spacing:.04em}
+.chip .es{font-size:.74rem;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:var(--on-rh)}
+.chip[aria-pressed="true"] .en,.chip[aria-pressed="true"] .es{color:var(--on-rh)}
+/* acordes de la canción */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:0;padding:12px 12px 10px;text-align:left;display:flex;flex-direction:column;gap:6px;min-width:0}
+.card:hover{background:var(--panel2)}
+.card[aria-pressed="true"]{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card .sym{font-family:var(--display);font-size:1.4rem}
+.card .notes{font-size:.8rem;color:var(--muted);text-align:right}
+.card svg{width:100%;height:auto;display:block}
+/* panel de detalle */
+.detail{position:sticky;top:20px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:0;padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.detail .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.detail h2{font-family:var(--display);font-weight:400;font-size:3.4rem;line-height:1;margin:2px 0 4px}
+.detail .fullname{color:var(--muted);margin:0}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border-radius:0;padding:6px 12px;display:flex;flex-direction:column;align-items:center;min-width:58px;line-height:1.15}
+.pill b{font-size:1.15rem}
+.pill span{font-size:.8rem}
+.pill.rh{background:var(--amber);color:var(--on-rh)}
+.pill.lh{background:var(--ember);color:var(--on-lh)}
+.controls{display:flex;flex-direction:column;gap:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:var(--bg);border:1px solid var(--line);border-radius:0;padding:6px 13px;font-size:.88rem}
+.seg button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:600}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.toggle{display:flex;align-items:center;gap:8px;font-size:.92rem}
+.toggle input{width:18px;height:18px;accent-color:var(--ember)}
+.play{background:var(--amber);color:var(--on-rh);border:0;border-radius:0;padding:8px 18px;font-weight:700;display:inline-flex;gap:8px;align-items:center}
+.play:hover{filter:brightness(1.08)}
+.kb-wrap{background:var(--kb-bg);border-radius:0;padding:12px 10px 8px;border:1px solid var(--line)}
+.kb-wrap svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:0;margin-right:6px;vertical-align:-1px}
+/* teclado */
+.wk{fill:var(--ivory);stroke:var(--wk-stroke);stroke-width:1}
+.wk.rh{fill:var(--amber)}
+.wk.lh{fill:var(--ember)}
+.bk{fill:var(--bk);stroke:var(--bk-stroke);stroke-width:1}
+.bk.rh{fill:var(--bk-rh)}
+.wk.tn{fill:var(--tonic)}
+.bk.tn{fill:var(--bk-tonic)}
+.pill.tn{background:var(--tonic);color:var(--on-tonic)}
+.lbl-en.on-tn{fill:var(--on-tonic)}
+.bk.lh{fill:var(--bk-lh)}
+.lbl-en{font-family:var(--body);font-weight:700;text-anchor:middle;pointer-events:none}
+.lbl-en.on-rh{fill:var(--on-rh)}
+.lbl-en.on-lh{fill:var(--on-lh)}
+.lbl-es{font-family:var(--body);text-anchor:middle;pointer-events:none}
+.oct{font-family:var(--body);font-size:10px;fill:var(--muted);text-anchor:middle}
+.tabs{grid-column:1 / -1;display:flex;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 20px;font-weight:600;color:var(--muted);margin-bottom:-1px}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--text)}
+.app.scales{grid-template-columns:minmax(0,1fr) 460px}
+.app.scales .songs{display:none}
+.ctrls{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.ctrls label{display:flex;flex-direction:column;gap:5px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.ctrls select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:0;padding:9px 12px;font:inherit;font-size:.95rem;font-weight:600;letter-spacing:0;text-transform:none;min-width:150px}
+.scale-desc{color:var(--muted);max-width:62ch;margin:6px 0 0}
+.formula{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 6px}
+.formula b{background:var(--panel);border:1px solid var(--line);padding:2px 9px;font-size:.88rem;min-width:30px;text-align:center}
+.pill small{font-size:.72rem;opacity:.75}
+.chip .rom{font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.chip[aria-pressed="true"] .rom{color:var(--on-rh)}
+.chip[disabled]{opacity:.5;cursor:default}
+.row2{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+@media (max-width:1180px){
+  .app{grid-template-columns:220px minmax(0,1fr);}
+  .app.scales{grid-template-columns:minmax(0,1fr)}
+  .detail{grid-column:1 / -1;grid-row:3;position:sticky;top:0;z-index:5}
+  .songs{grid-row:4;position:static}
+  .main{grid-row:5}
+}
+@media (max-width:760px){
+  .app{grid-template-columns:minmax(0,1fr);padding:16px 14px 40px;gap:18px}
+  .detail{padding:14px;gap:10px;border-radius:0}
+  .detail h2{font-size:2.3rem}
+  .songs{grid-row:4}
+  .song-list{flex-direction:row;overflow-x:auto;padding-bottom:6px}
+  .song-list li{flex:0 0 auto}
+  .song-btn{border-color:var(--line);min-width:150px}
+  .line{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+}
+.live{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px}
+.live-name{font-family:var(--display);font-size:2.4rem;line-height:1;min-height:2.4rem}
+.live-msg{margin:0;color:var(--muted);font-size:.9rem}
+.live-es{margin:-4px 0 0;font-size:1.1rem;color:var(--muted)}
+.live-match{margin:0;font-weight:600}
+.live-match.ok{color:var(--tonic)}
+.live-match.no{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="brand">
+    <div class="logo">
+      <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect width="36" height="36" fill="var(--amber)"/><rect x="5" y="6" width="26" height="24" fill="var(--ivory)"/><rect x="14" y="6" width="1.5" height="24" fill="var(--bg)" opacity=".5"/><rect x="20.5" y="6" width="1.5" height="24" fill="var(--bg)" opacity=".5"/><rect x="11" y="6" width="6" height="14" fill="var(--bg)"/><rect x="19" y="6" width="6" height="14" fill="var(--bg)"/></svg>
+      <h1>Mis acordes de piano</h1>
+      <span class="ver" title="Compilado el {{BUILD_DATE}}">v{{VERSION}}</span>
+    </div>
+    <div class="hright">
+      <label class="autoplay"><input type="checkbox" id="autoToggle"> Sonar al pulsar un acorde</label>
+      <label class="theme"><span>Tema</span><select id="paletteSelect" aria-label="Esquema de colores"></select></label>
+    </div>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button class="tab" role="tab" data-tab="songs" aria-selected="true">Canciones</button>
+    <button class="tab" role="tab" data-tab="scales" aria-selected="false">Escalas</button>
+  </nav>
+
+  <nav class="songs" aria-label="Canciones">
+    <h2>Canciones</h2>
+    <input id="search" type="search" placeholder="Buscar canción o artista" aria-label="Buscar canción o artista">
+    <select id="artistFilter" aria-label="Filtrar por artista"></select>
+    <ul class="song-list" id="songList"></ul>
+  </nav>
+
+  <main class="main" id="main"></main>
+
+  <aside class="detail" id="detail" aria-live="polite"></aside>
+</div>
+
+<!-- Las canciones viven en songs/*.json; scripts/build.mjs las inserta aquí al compilar. -->
+<script type="application/json" id="chords">
+/*CHORDS*/
+</script>
+<script type="application/json" id="songs">
+/*SONGS*/
+</script>
+
+<script>
+(function(){
+  var LET=['C','D','E','F','G','A','B'];
+  var PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+  var ES={C:'Do',D:'Re',E:'Mi',F:'Fa',G:'Sol',A:'La',B:'Si'};
+  var BLACKS=[1,3,6,8,10];
+  var ACC={'-2':'♭♭','-1':'♭','0':'','1':'♯','2':'♯♯'};
+  /* Tipos de acorde: vienen de src/chords.json (el mismo archivo que usa el validador).
+     t = [semitonos, pasos de letra] por cada nota del acorde */
+  var CH=JSON.parse(document.getElementById('chords').textContent);
+  var Q={};
+  CH.qualities.forEach(function(x){Q[x.q]=x});
+  var ALIAS=CH.alias;
+
+  var cache={};
+  function accOf(s){return s==='#'?1:(s==='b'?-1:0)}
+  function spell(rootLetterIdx,rootPc,steps,semi){
+    var letter=LET[(rootLetterIdx+steps)%7];
+    var target=(rootPc+semi)%12;
+    var diff=(((target-PC[letter])%12)+18)%12-6;
+    return {letter:letter,acc:diff,pc:target,en:letter+ACC[diff],es:ES[letter]+ACC[diff]};
+  }
+  function parse(sym){
+    if(cache[sym])return cache[sym];
+    var m=/^([A-G])([#b]?)(.*?)(?:\/([A-G])([#b]?))?$/.exec(sym);
+    if(!m)return null;
+    var q=m[3]; if(ALIAS[q]!==undefined)q=ALIAS[q];
+    var def=Q[q]; if(!def)return null;
+    var ri=LET.indexOf(m[1]);
+    var rootPc=((PC[m[1]]+accOf(m[2]))%12+12)%12;
+    var notes=def.t.map(function(x){var n=spell(ri,rootPc,x[1],x[0]);n.semi=x[0];return n});
+    var bass=null;
+    if(m[4]){
+      var bpc=((PC[m[4]]+accOf(m[5]))%12+12)%12;
+      var bl=m[4];var bd=accOf(m[5]);
+      bass={letter:bl,acc:bd,pc:bpc,en:bl+ACC[bd],es:ES[bl]+ACC[bd]};
+    } else bass=notes[0];
+    var root=notes[0];
+    var full=root.es+' '+def.es;
+    if(m[4])full+=' con '+bass.es+' en el bajo';
+    var o={sym:sym,root:root,notes:notes,bass:bass,slash:!!m[4],qes:def.es,full:full,rootPc:rootPc,en_full:root.en+(q||'')+(m[4]?'/'+bass.en:'')};
+    cache[sym]=o;return o;
+  }
+  /* voicing de la mano derecha en MIDI; Do central = 60 */
+  function voicing(ch,inv,minLow){
+    var v=ch.notes.map(function(n){return 60+ch.rootPc+n.semi});
+    for(var i=0;i<inv;i++){v[i]+=12}
+    v.sort(function(a,b){return a-b});
+    var floor=minLow==null?55:minLow;
+    while(Math.max.apply(null,v)>84 && Math.min.apply(null,v)-12>=floor){v=v.map(function(x){return x-12})}
+    return v;
+  }
+  function bassMidi(ch){return 48+ch.bass.pc}
+
+  /* teclado SVG */
+  function keyboard(lo,hi,rh,lh,opt){
+    opt=opt||{};var labels=opt.labels!==false;
+    var W=32,BW=20,H=132,BH=82,wi=0,whites=[],blacks=[],i;
+    var names={};
+    (opt.names||[]).forEach(function(n){names[n.pc]=n});
+    for(var m=lo;m<=hi;m++){
+      if(BLACKS.indexOf(m%12)>=0)blacks.push({m:m,x:wi*W-BW/2});
+      else{whites.push({m:m,x:wi*W});wi++}
+    }
+    var octs=labels&&opt.octs!==false;
+    var w=wi*W,total=octs?H+16:H+2;
+    var s='<svg viewBox="0 0 '+w+' '+total+'" role="img" aria-label="'+(opt.aria||'Teclado')+'" xmlns="http://www.w3.org/2000/svg">';
+    function cls(m){return (opt.tonic&&opt.tonic.indexOf(m)>=0)?' tn':rh.indexOf(m)>=0?' rh':((lh===m||(Array.isArray(lh)&&lh.indexOf(m)>=0))?' lh':'')}
+    whites.forEach(function(k){
+      var c=cls(k.m),n=c?names[k.m%12]:null;
+      s+='<rect class="wk'+c+'" x="'+(k.x+.5)+'" y="1" width="'+(W-1)+'" height="'+(H-1)+'">'+(n?'<title>'+n.es+'</title>':'')+'</rect>';
+      if(c&&labels&&n)s+='<text class="lbl-en'+(c===' rh'?' on-rh':(c===' tn'?' on-tn':' on-lh'))+'" x="'+(k.x+W/2)+'" y="'+(H-14)+'" font-size="15">'+n.en+'</text>';
+      if(octs&&k.m%12===0)s+='<text class="oct" x="'+(k.x+W/2)+'" y="'+(H+12)+'">C'+(Math.floor(k.m/12)-1)+'</text>';
+    });
+    blacks.forEach(function(k){
+      var c=cls(k.m),n=c?names[k.m%12]:null;
+      s+='<rect class="bk'+c+'" x="'+k.x+'" y="1" width="'+BW+'" height="'+BH+'">'+(n?'<title>'+n.es+'</title>':'')+'</rect>';
+      if(c&&labels&&n)s+='<text class="lbl-en" x="'+(k.x+BW/2)+'" y="'+(BH-12)+'" font-size="11" fill="#fff">'+n.en+'</text>';
+    });
+    return s+'</svg>';
+  }
+
+  /* esquemas de color */
+  var PALS=[
+    {id:'nogal',name:'Nogal',sw:['#1c1411','#f4b04a','#e2684f']},
+    {id:'atardecer',name:'Atardecer',sw:['#1f1215','#ff9e7a','#c94c6a']},
+    {id:'bosque',name:'Bosque',sw:['#121a14','#e3b84f','#6fbf9a']},
+    {id:'medianoche',name:'Medianoche',sw:['#0f1620','#7cc8f0','#f0a35e']},
+    {id:'papel',name:'Papel',sw:['#f4ece0','#e59a2f','#c8503a']}
+  ];
+  var pal='medianoche';
+  try{var sp=localStorage.getItem('acordes-paleta');if(sp&&PALS.some(function(p){return p.id===sp}))pal=sp}catch(e){}
+  var psel=document.getElementById('paletteSelect');
+  psel.innerHTML=PALS.map(function(p){return '<option value="'+p.id+'">'+p.name+'</option>'}).join('');
+  psel.addEventListener('change',function(e){applyPal(e.target.value)});
+  function applyPal(id){
+    pal=id;document.documentElement.setAttribute('data-palette',id);
+    try{localStorage.setItem('acordes-paleta',id)}catch(e){}
+    document.getElementById('paletteSelect').value=id;
+  }
+
+  /* estado */
+  var songs=JSON.parse(document.getElementById('songs').textContent);
+  var st={song:songs[0].id,chord:null,inv:0,lh:true,q:'',artist:''};
+  function curSong(){return songs.filter(function(s){return s.id===st.song})[0]||songs[0]}
+  function songChords(s){
+    var seen=[],out=[];
+    s.sections.forEach(function(sec){sec.lines.forEach(function(l){l.forEach(function(c){if(seen.indexOf(c)<0){seen.push(c);out.push(c)}})})});
+    return out;
+  }
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function enList(ch){return ch.notes.map(function(n){return n.en}).join(' ')}
+  function esList(ch){return ch.notes.map(function(n){return n.es}).join(' ')}
+
+  function renderSongs(){
+    var q=st.q.trim().toLowerCase();
+    var artists={};
+    songs.forEach(function(s){artists[s.artist]=(artists[s.artist]||0)+1});
+    var names=Object.keys(artists).sort(function(a,b){return a.localeCompare(b)});
+    var sel=document.getElementById('artistFilter');
+    sel.innerHTML='<option value="">Todos los artistas ('+songs.length+')</option>'+names.map(function(a){
+      return '<option value="'+esc(a)+'">'+esc(a)+' ('+artists[a]+')</option>';
+    }).join('');
+    sel.value=st.artist;
+    var list=songs.filter(function(s){
+      return (!st.artist||s.artist===st.artist)&&(!q||(s.title+' '+s.artist).toLowerCase().indexOf(q)>=0);
+    });
+    var html=list.map(function(s){
+      return '<li><button class="song-btn" data-song="'+esc(s.id)+'" aria-current="'+(s.id===st.song)+'"><span class="ar">'+esc(s.artist)+'</span><b>'+esc(s.title)+'</b></button></li>';
+    }).join('');
+    document.getElementById('songList').innerHTML=html||'<li style="color:var(--muted);padding:8px 4px">Sin resultados</li>';
+  }
+
+  function chipHtml(sym){
+    var ch=parse(sym);
+    if(!ch)return '<div class="chip" title="Acorde no reconocido"><span class="sym">'+esc(sym)+'</span><span class="es">¿?</span></div>';
+    return '<button class="chip" data-chord="'+esc(sym)+'" title="'+esc(ch.full+': '+esList(ch))+'" aria-pressed="'+(sym===st.chord)+'"><span class="sym">'+esc(sym)+'</span><span class="en">'+enList(ch)+'</span></button>';
+  }
+  function cardHtml(sym){
+    var ch=parse(sym);if(!ch)return '';
+    var v=voicing(ch,0,60);
+    var hi=Math.max.apply(null,v)>71?83:71;
+    var names=ch.notes.slice();
+    if(!names.some(function(n){return n.pc===ch.bass.pc}))names.push(ch.bass);
+    return '<button class="card" data-chord="'+esc(sym)+'" title="'+esc(ch.full+': '+esList(ch))+'" aria-pressed="'+(sym===st.chord)+'" aria-label="Acorde '+esc(sym)+'"><div class="top"><span class="sym">'+esc(sym)+'</span><span class="notes">'+enList(ch)+'</span></div>'+keyboard(48,hi,v,bassMidi(ch),{names:names,octs:false,aria:'Teclas de '+sym})+'</button>';
+  }
+
+  function renderMain(){
+    var s=curSong();
+    var h='<div class="song-head"><h2>'+esc(s.title)+'</h2><div class="meta"><button class="artist-btn" data-artist="'+esc(s.artist)+'" title="Ver solo canciones de '+esc(s.artist)+'">'+esc(s.artist)+'</button><span class="badge">'+esc(s.key||'')+'</span></div>'+(s.note?'<p class="note-box">'+esc(s.note)+'</p>':'')+'</div>';
+    h+='<div class="block"><p class="section-title" style="margin-bottom:12px">Orden de la canción</p>';
+    s.sections.forEach(function(sec){
+      h+='<div class="section"><h3>'+esc(sec.name)+(sec.repeat?'<span class="rep">'+esc(sec.repeat)+'</span>':'')+'</h3>';
+      sec.lines.forEach(function(l){h+='<div class="line">'+l.map(chipHtml).join('')+'</div>'});
+      h+='</div>';
+    });
+    h+='</div><div class="block"><p class="section-title" style="margin-bottom:8px">Acordes de esta canción</p><div class="legend" style="margin-bottom:12px"><span><i style="background:var(--ember)"></i>Mano izquierda · bajo</span><span><i style="background:var(--amber)"></i>Mano derecha · acorde</span></div><div class="cards">'+songChords(s).map(cardHtml).join('')+'</div></div>';
+    document.getElementById('main').innerHTML=h;
+  }
+
+  function renderDetail(){
+    var el=document.getElementById('detail');
+    var ch=parse(st.chord);
+    if(!ch){el.innerHTML='<p>Elige un acorde.</p>';return}
+    var maxInv=ch.notes.length-1;
+    if(st.inv>maxInv)st.inv=0;
+    var v=voicing(ch,st.inv);
+    var bm=st.lh?bassMidi(ch):null;
+    var invNames=['Fundamental','1ª inversión','2ª inversión','3ª inversión','4ª inversión'];
+    var order=v.map(function(m){
+      var pc=m%12;return ch.notes.filter(function(n){return n.pc===pc})[0];
+    });
+    var pills=order.map(function(n){return '<div class="pill rh" title="'+n.es+'"><b>'+n.en+'</b></div>'}).join('');
+    if(st.lh)pills+='<div class="pill lh" title="Mano izquierda: '+ch.bass.es+'"><b>'+ch.bass.en+'</b><span>bajo</span></div>';
+    var seg='';
+    for(var i=0;i<=maxInv;i++)seg+='<button data-inv="'+i+'" aria-pressed="'+(i===st.inv)+'">'+invNames[i]+'</button>';
+    var names=ch.notes.slice();
+    if(ch.slash&&!names.some(function(n){return n.pc===ch.bass.pc}))names.push(ch.bass);
+    else if(!ch.slash)names=ch.notes;
+    el.innerHTML=
+      '<div><div class="eyebrow">Acorde seleccionado</div><h2>'+esc(st.chord)+'</h2><p class="fullname" title="'+esc(ch.full)+'">'+esc(ch.en_full)+' · '+esc(ch.qes)+'</p></div>'+
+      '<div class="pills" aria-label="Notas del acorde">'+pills+'</div>'+
+      '<div class="kb-wrap">'+keyboard(48,84,v,bm,{names:names,aria:'Teclado con las teclas de '+st.chord})+'</div>'+
+      '<div class="legend"><span><i style="background:var(--amber)"></i>Mano derecha</span>'+(st.lh?'<span><i style="background:var(--ember)"></i>Mano izquierda (bajo)</span>':'')+'</div>'+
+      '<div class="controls"><div class="seg" role="group" aria-label="Inversión">'+seg+'</div>'+
+      '<div class="row"><label class="toggle"><input type="checkbox" id="lhToggle"'+(st.lh?' checked':'')+'> Mano izquierda: bajo</label>'+
+      '<button class="play" id="playBtn" type="button">▶ Escuchar</button></div></div>'+
+      '<div class="live" id="live"></div>';
+    renderLive();
+  }
+
+
+  /* escalas */
+  var ROOTS=['C','C#','Db','D','Eb','E','F','F#','Gb','G','Ab','A','Bb','B'];
+  var L7=[0,1,2,3,4,5,6];
+  var SC=[
+    {id:'major',g:'Básicas',name:'mayor',iv:[0,2,4,5,7,9,11],ls:L7,d:'Sonido brillante y estable. Es la base de la mayoría de canciones.'},
+    {id:'minor',g:'Básicas',name:'menor natural',iv:[0,2,3,5,7,8,10],ls:L7,d:'Sonido más oscuro. Es la escala mayor empezando por su sexta nota.'},
+    {id:'harm',g:'Básicas',name:'menor armónica',iv:[0,2,3,5,7,8,11],ls:L7,d:'La menor natural con la séptima nota subida medio tono. Suena tensa y muy clásica.'},
+    {id:'mel',g:'Básicas',name:'menor melódica',iv:[0,2,3,5,7,9,11],ls:L7,d:'Subiendo lleva la sexta y la séptima notas subidas. Al bajar se toca como la menor natural.'},
+    {id:'pmaj',g:'Pentatónicas y blues',name:'pentatónica mayor',iv:[0,2,4,7,9],ls:[0,1,2,4,5],d:'Cinco notas de la mayor, sin la cuarta ni la séptima. Suena abierta y sin tensión.'},
+    {id:'pmin',g:'Pentatónicas y blues',name:'pentatónica menor',iv:[0,3,5,7,10],ls:[0,2,3,4,6],d:'Cinco notas de la menor natural. Muy usada en rock y blues.'},
+    {id:'blues',g:'Pentatónicas y blues',name:'blues',iv:[0,3,5,6,7,10],ls:[0,2,3,4,4,6],d:'La pentatónica menor más la nota "blue" (la quinta bajada medio tono).'},
+    {id:'dorian',g:'Modos',name:'dórica',iv:[0,2,3,5,7,9,10],ls:L7,d:'Menor con la sexta nota mayor. Suena menor, pero más luminosa.'},
+    {id:'phrygian',g:'Modos',name:'frigia',iv:[0,1,3,5,7,8,10],ls:L7,d:'Menor con la segunda nota bajada medio tono. Sonido oscuro y tenso.'},
+    {id:'lydian',g:'Modos',name:'lidia',iv:[0,2,4,6,7,9,11],ls:L7,d:'Mayor con la cuarta nota subida medio tono. Sonido soñador.'},
+    {id:'mixo',g:'Modos',name:'mixolidia',iv:[0,2,4,5,7,9,10],ls:L7,d:'Mayor con la séptima nota bajada medio tono. Sonido típico del rock y el blues.'},
+    {id:'locrian',g:'Modos',name:'locria',iv:[0,1,3,5,6,8,10],ls:L7,d:'Menor con la segunda y la quinta notas bajadas. Es inestable y casi nunca se usa como tónica.'}
+  ];
+  st.tab='songs';st.root='C';st.scale='major';st.sev=false;
+  function nice(n){return n.replace('#','♯').replace(/b$/,'♭')}
+  function rootInfo(name){var m=/^([A-G])([#b]?)$/.exec(name);return {ri:LET.indexOf(m[1]),pc:((PC[m[1]]+accOf(m[2]))%12+12)%12}}
+  function curScale(){return SC.filter(function(x){return x.id===st.scale})[0]}
+  function scaleNotes(sc){var r=rootInfo(st.root);return sc.iv.map(function(semi,i){var n=spell(r.ri,r.pc,sc.ls[i],semi);n.semi=semi;return n})}
+  function toSym(n){return n.en.replace(/♯/g,'#').replace(/♭/g,'b')}
+  var ROM=['I','II','III','IV','V','VI','VII'];
+  function scaleChords(){
+    var sc=curScale();if(sc.iv.length!==7)return [];
+    var N=scaleNotes(sc),out=[];
+    function iv(a,b){return ((b.pc-a.pc)%12+12)%12}
+    for(var i=0;i<7;i++){
+      var a=N[i],b=N[(i+2)%7],c=N[(i+4)%7],d=N[(i+6)%7];
+      var t=iv(a,b),f=iv(a,c),s=iv(a,d),q=null,rom=ROM[i],ext='';
+      if(t===4&&f===7){q='';}
+      else if(t===3&&f===7){q='m';rom=rom.toLowerCase()}
+      else if(t===3&&f===6){q='dim';rom=rom.toLowerCase()+'°'}
+      else if(t===4&&f===8){q='aug';rom=rom+'+'}
+      if(q===null){out.push({sym:null,rom:rom,txt:a.en});continue}
+      if(st.sev){
+        var q7=null;
+        if(q===''&&s===11){q7='maj7';ext='M7'} else if(q===''&&s===10){q7='7';ext='7'}
+        else if(q==='m'&&s===10){q7='m7';ext='7'} else if(q==='m'&&s===11){q7='mmaj7';ext='M7'}
+        else if(q==='dim'&&s===9){q7='dim7';ext='7'} else if(q==='dim'&&s===10){q7='m7b5';ext='ø7'}
+        if(q7!==null){q=q7;rom=rom.replace('°','')+ (q==='dim7'?'°':'')+ext}
+      }
+      var sym=toSym(a)+q;
+      out.push({sym:(/^[A-G][#b]?(?![#b])/.test(sym)&&parse(sym))?sym:null,rom:rom,txt:sym});
+    }
+    return out;
+  }
+  function scaleChordChip(c){
+    if(!c.sym)return '<button class="chip" disabled title="Acorde con notas dobles sostenidas o bemoles, no disponible"><span class="rom">'+esc(c.rom)+'</span><span class="sym">'+esc(c.txt)+'</span><span class="en">n/d</span></button>';
+    var ch=parse(c.sym);
+    return '<button class="chip" data-chord="'+esc(c.sym)+'" title="'+esc(ch.full+': '+esList(ch))+'" aria-pressed="'+(c.sym===st.chord)+'"><span class="rom">'+esc(c.rom)+'</span><span class="sym">'+esc(c.sym)+'</span><span class="en">'+enList(ch)+'</span></button>';
+  }
+  function renderScales(){
+    var sc=curScale(),notes=scaleNotes(sc),r=rootInfo(st.root);
+    var rest=[],roots=[];
+    notes.forEach(function(n,i){var m=60+r.pc+n.semi;if(i===0)roots.push(m);else rest.push(m)});
+    roots.push(72+r.pc);
+    var iv=sc.iv.concat([12]),gaps=[];
+    for(var i=1;i<iv.length;i++){var g=iv[i]-iv[i-1];gaps.push(g===1?'S':(g===2?'T':(g===3?'1½':String(g))))}
+    var rootOpts=ROOTS.map(function(n){return '<option value="'+n+'"'+(n===st.root?' selected':'')+'>'+nice(n)+'</option>'}).join('');
+    var groups=[];SC.forEach(function(x){if(groups.indexOf(x.g)<0)groups.push(x.g)});
+    var scOpts=groups.map(function(g){return '<optgroup label="'+g+'">'+SC.filter(function(x){return x.g===g}).map(function(x){return '<option value="'+x.id+'"'+(x.id===st.scale?' selected':'')+'>'+x.name+'</option>'}).join('')+'</optgroup>'}).join('');
+    var rn=notes[0];
+    var h='<div class="song-head"><h2 title="'+esc(rn.es+' '+sc.name)+'">'+nice(st.root)+' '+sc.name+'</h2><p class="scale-desc">'+sc.d+'</p></div>';
+    h+='<div class="ctrls"><label>Nota inicial<select id="rootSel">'+rootOpts+'</select></label><label>Escala<select id="scaleSel">'+scOpts+'</select></label></div>';
+    h+='<div class="block"><p class="section-title" style="margin-bottom:10px">Notas</p><div class="pills">'+notes.map(function(n,i){return '<div class="pill '+(i===0?'tn':'rh')+'" title="'+n.es+'"><b>'+n.en+'</b><small>'+(i+1)+'</small></div>'}).join('')+'</div></div>';
+    h+='<div class="block"><p class="section-title" style="margin-bottom:10px">Distancia entre notas</p><div class="formula">'+gaps.map(function(g){return '<b>'+g+'</b>'}).join('')+'</div><p class="scale-desc" style="margin-top:4px">T = tono, S = semitono, 1½ = tono y medio.</p></div>';
+    h+='<div class="block"><p class="section-title" style="margin-bottom:10px">Teclado</p><div class="kb-wrap">'+keyboard(60,84,rest,null,{tonic:roots,names:notes,aria:'Teclado con la escala de '+nice(st.root)+' '+sc.name})+'</div><div class="legend" style="margin-top:10px"><span><i style="background:var(--tonic)"></i>Primera nota (tónica)</span><span><i style="background:var(--amber)"></i>Resto de la escala</span></div><div class="row2" style="margin-top:12px"><button class="play" id="playScale" type="button">▶ Escuchar escala</button></div></div>';
+    var cs=scaleChords();
+    if(cs.length){
+      h+='<div class="block"><div class="row2"><p class="section-title" style="margin:0">Acordes de la escala</p><div class="seg" role="group" aria-label="Tipo de acorde"><button data-sev="0" aria-pressed="'+(!st.sev)+'">Tríadas</button><button data-sev="1" aria-pressed="'+st.sev+'">Con séptima</button></div></div><div class="line">'+cs.map(scaleChordChip).join('')+'</div></div>';
+    } else {
+      h+='<div class="block"><p class="scale-desc">Esta escala tiene menos de siete notas, así que no genera acordes propios por grados.</p></div>';
+    }
+    document.getElementById('main').innerHTML=h;
+  }
+  function ensureScaleChord(){
+    var cs=scaleChords();
+    if(cs.length&&cs[0].sym){st.chord=cs[0].sym;st.inv=0}
+  }
+  function scaleChanged(){renderScales();ensureScaleChord();refreshPressed();renderDetail()}
+  function setTab(t){
+    st.tab=t;
+    document.getElementById('app').className='app'+(t==='scales'?' scales':'');
+    document.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-tab')===t)});
+    if(t==='songs'){selectSong(st.song,true)}
+    else{renderScales();ensureScaleChord();refreshPressed();renderDetail()}
+  }
+  function playScale(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      if(!ctx)ctx=new AC();
+      if(ctx.state==='suspended')ctx.resume();
+      var sc=curScale(),pc=rootInfo(st.root).pc;
+      function mk(s){return s.iv.map(function(x){return 60+pc+x}).concat([72+pc])}
+      var up=mk(sc),dn=(sc.id==='mel'?mk(SC.filter(function(x){return x.id==='minor'})[0]):up).slice(0,-1).reverse();
+      var seq=up.concat(dn),t0=ctx.currentTime+0.02;
+      seq.forEach(function(m,i){
+        var o=ctx.createOscillator(),g=ctx.createGain(),t=t0+i*0.3;
+        o.type='triangle';o.frequency.value=440*Math.pow(2,(m-69)/12);
+        g.gain.setValueAtTime(0.0001,t);
+        g.gain.exponentialRampToValueAtTime(0.2,t+0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+0.7);
+        o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.75);
+      });
+    }catch(e){}
+  }
+
+  /* teclado MIDI en vivo (Web MIDI) */
+  var live={access:null,msg:'',dev:'',notes:{}};
+  var NAMES=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
+  /* Para detectar: cada tipo como conjunto de clases de nota (0-11). El orden de chords.json es la prioridad. */
+  var QL=CH.qualities.map(function(x){
+    var iv=[];x.t.forEach(function(n){var v=n[0]%12;if(iv.indexOf(v)<0)iv.push(v)});
+    return [x.q,iv];
+  });
+  var INTERVALS=['unísono','2ª menor','2ª mayor','3ª menor','3ª mayor','4ª justa','4ª aumentada / 5ª disminuida','5ª justa','6ª menor','6ª mayor','7ª menor','7ª mayor'];
+  function pcName(pc){var n=NAMES[pc];return {pc:pc,en:n,es:ES[n[0]]+(n[1]==='#'?'♯':(n[1]==='b'?'♭':''))}}
+  function detect(ms){
+    var pcs=[];ms.forEach(function(m){var p=m%12;if(pcs.indexOf(p)<0)pcs.push(p)});
+    if(pcs.length<2)return null;
+    var bass=Math.min.apply(null,ms)%12,best=null;
+    pcs.forEach(function(r){
+      var iv=pcs.map(function(p){return (p-r+12)%12});
+      QL.forEach(function(q,qi){
+        if(q[1].length!==iv.length||!q[1].every(function(x){return iv.indexOf(x)>=0}))return;
+        var score=(r===bass?0:100)+qi;
+        if(!best||score<best.score)best={r:r,q:q[0],score:score};
+      });
+    });
+    if(!best)return null;
+    return {name:NAMES[best.r]+best.q+(best.r!==bass?'/'+NAMES[bass]:'')};
+  }
+  function renderLive(){
+    var el=document.getElementById('live');if(!el)return;
+    var h='<div class="eyebrow">Lo que tocas · teclado MIDI</div>';
+    if(!navigator.requestMIDIAccess){el.innerHTML=h+'<p class="live-msg">Este navegador no soporta MIDI. Usa Chrome o Edge.</p>';return}
+    if(!live.access){
+      el.innerHTML=h+'<div class="row"><button class="play" id="midiBtn" type="button">🎹 Conectar teclado MIDI</button></div>'+(live.msg?'<p class="live-msg">'+esc(live.msg)+'</p>':'');
+      return;
+    }
+    var ms=Object.keys(live.notes).map(Number).sort(function(a,b){return a-b});
+    var ch=parse(st.chord),sel=[];
+    if(ch){sel=ch.notes.slice();if(ch.slash&&!sel.some(function(n){return n.pc===ch.bass.pc}))sel.push(ch.bass)}
+    var selPcs=sel.map(function(n){return n.pc});
+    var pcs=[];ms.forEach(function(m){if(pcs.indexOf(m%12)<0)pcs.push(m%12)});
+    var same=!!ch&&pcs.length===selPcs.length&&pcs.every(function(p){return selPcs.indexOf(p)>=0});
+    var det=detect(ms);
+    var name=det?(same?st.chord:det.name):(ms.length===1?NAMES[ms[0]%12]:'');
+    var pn=name?parse(name):null;
+    var es=ms.length===1?pcName(ms[0]%12).es:(pn?pn.full:'');
+    if(!det&&pcs.length===2)es='Intervalo: '+INTERVALS[(Math.max.apply(null,ms)-Math.min.apply(null,ms))%12];
+    var fold=[];
+    ms.forEach(function(m){while(m>84)m-=12;while(m<48)m+=12;if(fold.indexOf(m)<0)fold.push(m)});
+    var names=pcs.map(function(p){return sel.filter(function(n){return n.pc===p})[0]||pcName(p)});
+    h+='<div class="live-name">'+(name?esc(name):(ms.length?'¿?':'—'))+'</div>';
+    if(es)h+='<p class="live-es">'+esc(es)+'</p>';
+    if(!ms.length)h+='<p class="live-msg">'+(live.dev?'Conectado: '+esc(live.dev)+'. Toca algo.':'Conectado, pero no veo ningún teclado. Enciéndelo y vuelve a cargar la página.')+'</p>';
+    else{
+      h+='<p class="live-msg">Notas: '+esc(names.map(function(n){return n.en}).join(' '))+(det||pcs.length===2?'':' · no reconozco este acorde')+'</p>';
+      if(ch){
+        if(same)h+='<p class="live-match ok">✓ Coincide con '+esc(st.chord)+'</p>';
+        else{
+          var miss=sel.filter(function(n){return pcs.indexOf(n.pc)<0}).map(function(n){return n.en});
+          var extra=pcs.filter(function(p){return selPcs.indexOf(p)<0}).map(function(p){return NAMES[p]});
+          h+='<p class="live-match no">Frente a '+esc(st.chord)+(miss.length?' · te falta: '+esc(miss.join(' ')):'')+(extra.length?' · sobra: '+esc(extra.join(' ')):'')+'</p>';
+        }
+      }
+    }
+    h+='<div class="kb-wrap">'+keyboard(48,84,[],null,{tonic:fold,names:names,aria:'Teclas que estás tocando'})+'</div>';
+    h+='<div class="legend"><span><i style="background:var(--tonic)"></i>Teclas que tocas (se pliegan a este rango)</span></div>';
+    el.innerHTML=h;
+  }
+  function onMidi(ev){
+    var d=ev.data;if(!d||d.length<2)return;
+    var s=d[0]&0xF0,chn=d[0]&0x0F;
+    if(chn===9)return; /* los pads del MPK Mini suelen ir por el canal 10 */
+    if(s===0x90&&d[2]>0)live.notes[d[1]]=1;
+    else if(s===0x80||(s===0x90&&d[2]===0))delete live.notes[d[1]];
+    else if(s===0xB0&&d[1]===123)live.notes={};
+    else return;
+    renderLive();
+  }
+  function bindInputs(){
+    if(!live.access)return;
+    var n=[];
+    live.access.inputs.forEach(function(i){i.onmidimessage=onMidi;n.push(i.name)});
+    live.dev=n.join(', ');live.notes={};renderLive();
+  }
+  function connectMidi(){
+    live.msg='';
+    try{
+      navigator.requestMIDIAccess().then(function(a){
+        live.access=a;a.onstatechange=bindInputs;bindInputs();
+      }).catch(function(e){
+        live.msg='No se pudo acceder al MIDI: el navegador lo ha bloqueado'+(e&&e.name?' ('+e.name+')':'')+'.';renderLive();
+      });
+    }catch(e){live.msg='No se pudo acceder al MIDI en este navegador.';renderLive()}
+  }
+
+  /* audio */
+  var ctx=null;
+  function play(){
+    try{
+      var ch=parse(st.chord);if(!ch)return;
+      var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      if(!ctx)ctx=new AC();
+      if(ctx.state==='suspended')ctx.resume();
+      var ms=voicing(ch,st.inv).slice();if(st.lh)ms.unshift(bassMidi(ch));
+      var t0=ctx.currentTime+0.02;
+      ms.forEach(function(m,i){
+        var o=ctx.createOscillator(),g=ctx.createGain();
+        o.type='triangle';o.frequency.value=440*Math.pow(2,(m-69)/12);
+        var t=t0+i*0.04;
+        g.gain.setValueAtTime(0.0001,t);
+        g.gain.exponentialRampToValueAtTime(0.16,t+0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+1.8);
+        o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+1.9);
+      });
+    }catch(e){}
+  }
+
+  function refreshPressed(){
+    document.querySelectorAll('[data-chord]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-chord')===st.chord)});
+  }
+  function selectChord(sym){st.chord=sym;st.inv=0;refreshPressed();renderDetail();if(st.auto)play()}
+  function selectSong(id,keep){
+    st.song=id;var s=curSong();
+    /* al volver de Escalas se conserva el acorde si pertenece a esta canción */
+    if(!(keep&&st.chord&&songChords(s).indexOf(st.chord)>=0)){st.chord=s.sections[0].lines[0][0];st.inv=0}
+    renderSongs();renderMain();renderDetail();
+  }
+
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('button,input');if(!t)return;
+    if(t.dataset.artist!==undefined){st.artist=(st.artist===t.dataset.artist)?'':t.dataset.artist;renderSongs()}
+    else if(t.dataset.song)selectSong(t.dataset.song);
+    else if(t.dataset.chord)selectChord(t.dataset.chord);
+    else if(t.dataset.inv!==undefined){st.inv=+t.dataset.inv;renderDetail();if(st.auto)play()}
+    else if(t.id==='playBtn')play();
+    else if(t.id==='midiBtn')connectMidi();
+    else if(t.dataset.tab)setTab(t.dataset.tab);
+    else if(t.dataset.sev!==undefined){st.sev=t.dataset.sev==='1';renderScales()}
+    else if(t.id==='playScale')playScale();
+  });
+  document.addEventListener('change',function(e){
+    if(e.target.id==='autoToggle'){st.auto=e.target.checked;try{localStorage.setItem('acordes-auto',st.auto?'1':'0')}catch(x){}}
+    else if(e.target.id==='lhToggle'){st.lh=e.target.checked;renderDetail()}
+    else if(e.target.id==='rootSel'){st.root=e.target.value;scaleChanged()}
+    else if(e.target.id==='scaleSel'){st.scale=e.target.value;scaleChanged()}
+  });
+  document.getElementById('artistFilter').addEventListener('change',function(e){st.artist=e.target.value;renderSongs()});
+  document.getElementById('search').addEventListener('input',function(e){st.q=e.target.value;renderSongs()});
+
+  st.auto=false;try{st.auto=localStorage.getItem('acordes-auto')==='1'}catch(x){}
+  document.getElementById('autoToggle').checked=st.auto;
+  applyPal(pal);
+  selectSong(songs[0].id);
+})();
+</script>
+</body>
+</html>

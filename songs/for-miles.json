@@ -1,0 +1,33 @@
+{
+  "id": "for-miles",
+  "title": "For Miles",
+  "artist": "Thrice",
+  "key": "La menor / Am",
+  "note": "Por confirmar: versión acústica de una tablatura de guitarra (la intro original es de piano).",
+  "sections": [
+    {
+      "name": "Estrofa",
+      "lines": [
+        [
+          "Am",
+          "C",
+          "E"
+        ],
+        [
+          "Am",
+          "E"
+        ]
+      ]
+    },
+    {
+      "name": "Final",
+      "lines": [
+        [
+          "G#",
+          "B",
+          "E"
+        ]
+      ]
+    }
+  ]
+}

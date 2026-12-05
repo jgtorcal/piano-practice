@@ -1,0 +1,129 @@
+{
+  "id": "the-earth-isnt-humming",
+  "title": "The Earth Isn't Humming",
+  "artist": "Thrice",
+  "key": "La menor / Am",
+  "note": "Por confirmar: la tablatura no nombra las secciones, así que las he numerado por orden de aparición. No indica afinación ni cejilla.",
+  "sections": [
+    {
+      "name": "Parte 1",
+      "lines": [
+        [
+          "Am"
+        ],
+        [
+          "Am",
+          "F",
+          "G"
+        ]
+      ]
+    },
+    {
+      "name": "Parte 2",
+      "lines": [
+        [
+          "Dm",
+          "G",
+          "E"
+        ],
+        [
+          "Am",
+          "G",
+          "Dm"
+        ],
+        [
+          "F",
+          "G",
+          "E"
+        ]
+      ]
+    },
+    {
+      "name": "Parte 3",
+      "lines": [
+        [
+          "Am",
+          "Dm",
+          "F",
+          "G",
+          "E"
+        ]
+      ]
+    },
+    {
+      "name": "Breakdown",
+      "lines": [
+        [
+          "F",
+          "Am"
+        ],
+        [
+          "Dm",
+          "E",
+          "Dm",
+          "Am"
+        ]
+      ]
+    },
+    {
+      "name": "Parte 4",
+      "lines": [
+        [
+          "Am"
+        ],
+        [
+          "Am",
+          "G",
+          "F"
+        ],
+        [
+          "Am"
+        ],
+        [
+          "Am",
+          "F",
+          "G"
+        ]
+      ]
+    },
+    {
+      "name": "Parte 5",
+      "lines": [
+        [
+          "F",
+          "Em",
+          "Dm"
+        ],
+        [
+          "Dm",
+          "C"
+        ]
+      ]
+    },
+    {
+      "name": "Parte 6",
+      "lines": [
+        [
+          "F",
+          "Em"
+        ],
+        [
+          "Dm",
+          "C"
+        ],
+        [
+          "Am",
+          "C"
+        ],
+        [
+          "F",
+          "Dm",
+          "E"
+        ],
+        [
+          "Am"
+        ]
+      ]
+    }
+  ]
+}

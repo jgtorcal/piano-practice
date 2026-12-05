@@ -1,0 +1,37 @@
+{
+  "id": "imagine",
+  "title": "Imagine",
+  "artist": "John Lennon",
+  "key": "Do mayor / C",
+  "note": "Versión sencilla de ejemplo, pendiente de comprobar.",
+  "sections": [
+    {
+      "name": "Estrofa",
+      "lines": [
+        [
+          "C",
+          "Cmaj7",
+          "F",
+          "F"
+        ]
+      ]
+    },
+    {
+      "name": "Estribillo",
+      "lines": [
+        [
+          "F",
+          "G",
+          "C",
+          "E7"
+        ],
+        [
+          "F",
+          "G",
+          "C",
+          "C"
+        ]
+      ]
+    }
+  ]
+}

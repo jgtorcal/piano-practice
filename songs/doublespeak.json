@@ -1,0 +1,53 @@
+{
+  "id": "doublespeak",
+  "title": "Doublespeak",
+  "artist": "Thrice",
+  "key": "Do menor / Cm",
+  "note": "Acordes tal como los pasaste en tu ejemplo.",
+  "sections": [
+    {
+      "name": "Intro y estrofas",
+      "lines": [
+        [
+          "Cm",
+          "Gm",
+          "Bb",
+          "F5",
+          "Cm"
+        ]
+      ]
+    },
+    {
+      "name": "Preestribillo",
+      "lines": [
+        [
+          "Ab",
+          "Eb/G",
+          "Eb",
+          "Fm"
+        ]
+      ]
+    },
+    {
+      "name": "Estribillo",
+      "lines": [
+        [
+          "Cm",
+          "Eb"
+        ]
+      ]
+    },
+    {
+      "name": "Estrofa final",
+      "lines": [
+        [
+          "Cm",
+          "Bb",
+          "Ab",
+          "Fm",
+          "Cm"
+        ]
+      ]
+    }
+  ]
+}

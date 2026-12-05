@@ -1,0 +1,48 @@
+{
+  "id": "atlantic",
+  "title": "Atlantic",
+  "artist": "Thrice",
+  "key": "Mi menor / Em",
+  "note": "Por confirmar: dos tablaturas coinciden en lo básico, pero la grabación usa otras afinaciones y va en 3/4.",
+  "sections": [
+    {
+      "name": "Estrofa",
+      "lines": [
+        [
+          "Em"
+        ],
+        [
+          "Am",
+          "C"
+        ],
+        [
+          "Em",
+          "Am",
+          "C"
+        ]
+      ]
+    },
+    {
+      "name": "Estribillo",
+      "lines": [
+        [
+          "Am",
+          "C",
+          "Em",
+          "G"
+        ]
+      ]
+    },
+    {
+      "name": "Final",
+      "lines": [
+        [
+          "D",
+          "C",
+          "Am",
+          "Em"
+        ]
+      ]
+    }
+  ]
+}

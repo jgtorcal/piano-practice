@@ -1,0 +1,47 @@
+{
+  "id": "in-exile",
+  "title": "In Exile",
+  "artist": "Thrice",
+  "key": "Si menor / Bm",
+  "note": "Pasada al tono del disco: un tono por encima de la versión acústica (de Am F C a Bm G D). La transposición sale de una sola fuente, por confirmar de oído. La intro es un riff de guitarra sin acordes.",
+  "sections": [
+    {
+      "name": "Estrofa",
+      "lines": [
+        [
+          "Bm",
+          "G",
+          "D"
+        ]
+      ]
+    },
+    {
+      "name": "Estribillo",
+      "lines": [
+        [
+          "G",
+          "Bm"
+        ]
+      ]
+    },
+    {
+      "name": "Final",
+      "lines": [
+        [
+          "G",
+          "Bm"
+        ],
+        [
+          "G",
+          "Bm",
+          "A/D"
+        ],
+        [
+          "G",
+          "Bm",
+          "A"
+        ]
+      ]
+    }
+  ]
+}

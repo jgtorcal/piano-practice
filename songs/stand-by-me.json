@@ -1,0 +1,20 @@
+{
+  "id": "stand-by-me",
+  "title": "Stand By Me",
+  "artist": "Ben E. King",
+  "key": "Do mayor / C",
+  "note": "Versión sencilla de ejemplo: cuatro acordes que se repiten toda la canción.",
+  "sections": [
+    {
+      "name": "Toda la canción",
+      "lines": [
+        [
+          "C",
+          "Am",
+          "F",
+          "G7"
+        ]
+      ]
+    }
+  ]
+}

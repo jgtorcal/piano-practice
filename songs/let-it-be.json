@@ -1,0 +1,43 @@
+{
+  "id": "let-it-be",
+  "title": "Let It Be",
+  "artist": "The Beatles",
+  "key": "Do mayor / C",
+  "note": "Versión sencilla de ejemplo para estrenar la app. Revísala con tu partitura favorita.",
+  "sections": [
+    {
+      "name": "Estrofa",
+      "lines": [
+        [
+          "C",
+          "G",
+          "Am",
+          "F"
+        ],
+        [
+          "C",
+          "G",
+          "F",
+          "C"
+        ]
+      ]
+    },
+    {
+      "name": "Estribillo",
+      "lines": [
+        [
+          "Am",
+          "G",
+          "F",
+          "C"
+        ],
+        [
+          "C",
+          "G",
+          "F",
+          "C"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "teardrop",
+  "title": "Teardrop",
+  "artist": "Massive Attack",
+  "key": "La menor / Am",
+  "note": "Por confirmar: las tablaturas coinciden en A, G y D, aunque una pone el primero como Aadd9. En el disco la intro es de piano y el ritmo va en 6/8.",
+  "sections": [
+    {
+      "name": "Intro y estrofa",
+      "lines": [
+        [
+          "A",
+          "G",
+          "D"
+        ]
+      ]
+    },
+    {
+      "name": "Estribillo",
+      "lines": [
+        [
+          "G",
+          "D",
+          "A"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "red-sky",
+  "title": "Red Sky",
+  "artist": "Thrice",
+  "key": "Si menor / Bm",
+  "note": "Por confirmar: la intro y el estribillo coinciden en varias fuentes. La estructura de estrofas y el solo salen de una sola tablatura.",
+  "sections": [
+    {
+      "name": "Intro y tras el estribillo",
+      "lines": [
+        [
+          "Bm",
+          "A"
+        ]
+      ]
+    },
+    {
+      "name": "Estrofa 1",
+      "lines": [
+        [
+          "Bm",
+          "A",
+          "Bm",
+          "A",
+          "G",
+          "Bm",
+          "A"
+        ]
+      ]
+    },
+    {
+      "name": "Estribillo",
+      "lines": [
+        [
+          "G",
+          "Bm"
+        ],
+        [
+          "F#/A#",
+          "F#"
+        ]
+      ]
+    },
+    {
+      "name": "Estrofa 2",
+      "lines": [
+        [
+          "Bm",
+          "A",
+          "Bm",
+          "A"
+        ],
+        [
+          "Em",
+          "F#m",
+          "G",
+          "A"
+        ]
+      ]
+    },
+    {
+      "name": "Solo y silencio final",
+      "lines": [
+        [
+          "D",
+          "F#m"
+        ]
+      ]
+    }
+  ]
+}

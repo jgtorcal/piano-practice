@@ -1,0 +1,39 @@
+{
+  "id": "music-box",
+  "title": "Music Box",
+  "artist": "Thrice",
+  "key": "Do menor / Cm",
+  "note": "Por confirmar: las fuentes solo dan la lista de acordes (sin orden) y la guitarra va en otra afinación. Aquí están agrupados, no es la progresión real.",
+  "sections": [
+    {
+      "name": "Acordes que aparecen (sin orden)",
+      "lines": [
+        [
+          "Cm",
+          "Ab",
+          "Eb"
+        ],
+        [
+          "Dm",
+          "G",
+          "Fm"
+        ],
+        [
+          "Abm",
+          "Fdim",
+          "C5"
+        ],
+        [
+          "C",
+          "Am",
+          "Gm"
+        ],
+        [
+          "D",
+          "F",
+          "Bb"
+        ]
+      ]
+    }
+  ]
+}

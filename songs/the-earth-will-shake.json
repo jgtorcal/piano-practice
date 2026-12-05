@@ -1,0 +1,31 @@
+{
+  "id": "the-earth-will-shake",
+  "title": "The Earth Will Shake",
+  "artist": "Thrice",
+  "key": "Re menor / Dm",
+  "note": "Por confirmar: la tablatura usa Em11 (aquí Em7, que está en la app) y la afinación original es rara.",
+  "sections": [
+    {
+      "name": "Estrofa",
+      "lines": [
+        [
+          "Dm",
+          "Em7"
+        ],
+        [
+          "D5",
+          "D6"
+        ]
+      ]
+    },
+    {
+      "name": "Estribillo",
+      "lines": [
+        [
+          "Asus4",
+          "Am"
+        ]
+      ]
+    }
+  ]
+}

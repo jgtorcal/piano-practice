@@ -1,0 +1,20 @@
+{
+  "id": "circles",
+  "title": "Circles",
+  "artist": "Thrice",
+  "key": "Sol menor / Gm",
+  "note": "Solo la estrofa, por confirmar: las fuentes no coinciden en el resto de la estructura. Otra versión la pone medio tono más aguda (G#m B C#m E F#).",
+  "sections": [
+    {
+      "name": "Estrofa",
+      "lines": [
+        [
+          "Gm",
+          "Bb",
+          "Cm",
+          "Eb"
+        ]
+      ]
+    }
+  ]
+}

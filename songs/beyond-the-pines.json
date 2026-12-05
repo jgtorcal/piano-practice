@@ -1,0 +1,81 @@
+{
+  "id": "beyond-the-pines",
+  "title": "Beyond the Pines",
+  "artist": "Thrice",
+  "key": "Sol mayor / G",
+  "note": "Por confirmar: es la versión sencilla de una tablatura en afinación estándar. Otras fuentes la ponen en La mayor y con otra afinación, con acordes distintos.",
+  "sections": [
+    {
+      "name": "Intro",
+      "lines": [
+        [
+          "G"
+        ]
+      ]
+    },
+    {
+      "name": "Estrofa",
+      "lines": [
+        [
+          "G",
+          "Bm",
+          "A",
+          "D",
+          "G",
+          "Bm"
+        ]
+      ]
+    },
+    {
+      "name": "Puente",
+      "lines": [
+        [
+          "Em"
+        ],
+        [
+          "Bm"
+        ],
+        [
+          "Em"
+        ],
+        [
+          "Bm",
+          "A"
+        ]
+      ]
+    },
+    {
+      "name": "Estribillo",
+      "lines": [
+        [
+          "Bm",
+          "A",
+          "G",
+          "D"
+        ],
+        [
+          "A",
+          "Bm"
+        ],
+        [
+          "G"
+        ],
+        [
+          "D",
+          "A"
+        ]
+      ]
+    },
+    {
+      "name": "Instrumental",
+      "lines": [
+        [
+          "G",
+          "Bm",
+          "A",
+          "D"
+        ]
+      ]
+    }
+  ]
+}

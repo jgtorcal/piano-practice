@@ -1,0 +1,38 @@
+{
+  "id": "beggars",
+  "title": "Beggars",
+  "artist": "Thrice",
+  "key": "La menor / Am",
+  "note": "Por confirmar: solo la progresión de la estrofa, que se repite. La intro es un patrón sobre Am. Otra versión acústica va en Mi menor.",
+  "sections": [
+    {
+      "name": "Intro",
+      "lines": [
+        [
+          "Am"
+        ]
+      ]
+    },
+    {
+      "name": "Estrofa",
+      "lines": [
+        [
+          "Am",
+          "F"
+        ],
+        [
+          "G",
+          "E7"
+        ],
+        [
+          "Am",
+          "D7"
+        ],
+        [
+          "F",
+          "E7"
+        ]
+      ]
+    }
+  ]
+}
