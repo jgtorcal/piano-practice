@@ -47,23 +47,24 @@ html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body
 body{background:radial-gradient(1200px 500px at 70% -10%,var(--glow) 0%,transparent 60%),var(--bg);min-height:100%}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.app{display:grid;grid-template-columns:240px minmax(0,1fr) 460px;gap:28px;width:100%;padding:28px 24px 48px;align-items:start}
-header.brand{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr) 460px;grid-template-rows:auto minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"head head head" "left main detail" "left main live";gap:10px;width:100%;height:100vh;height:100dvh;padding:10px;overflow:hidden}
+.panel{background:var(--panel);border:1px solid var(--line);min-width:0;min-height:0;overflow:auto}
+header.brand{grid-area:head;display:flex;align-items:center;gap:28px;min-height:56px;padding:0 16px;background:var(--panel);border:1px solid var(--line)}
 .logo{display:flex;align-items:center;gap:14px;min-width:0}
 .logo svg{flex:none}
 header.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ver{align-self:flex-end;font-size:.78rem;font-weight:600;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);padding:1px 8px;white-space:nowrap}
-.hright{display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.hright{display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
 .autoplay{display:flex;align-items:center;gap:8px;font-size:.92rem;font-weight:600}
 .autoplay input{width:18px;height:18px;accent-color:var(--ember)}
 .theme{display:flex;align-items:center;gap:10px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .theme select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:0;padding:8px 12px;font:inherit;font-size:.92rem;letter-spacing:0;text-transform:none;font-weight:600}
 /* canciones */
-.songs{position:sticky;top:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.songs{grid-area:left;display:flex;flex-direction:column;gap:8px;padding:16px;overflow:hidden}
 .songs h2,.section-title{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0;font-weight:600}
 .songs input{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:0;padding:9px 12px;font:inherit}
 .songs input::placeholder{color:var(--muted)}
-.song-list{display:flex;flex-direction:column;gap:1px;list-style:none;margin:0;padding:0}
+.song-list{display:flex;flex-direction:column;gap:1px;list-style:none;margin:0;padding:0;flex:1;min-height:0;overflow:auto}
 .song-btn{width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:0;padding:5px 10px;display:flex;flex-direction:column;gap:0;line-height:1.25}
 .song-btn:hover{background:var(--panel)}
 .song-btn[aria-current="true"]{background:var(--panel2);font-weight:600}
@@ -102,9 +103,9 @@ header.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect
 .card .notes{font-size:.8rem;color:var(--muted);text-align:right}
 .card svg{width:100%;height:auto;display:block}
 /* panel de detalle */
-.detail{position:sticky;top:20px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:0;padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.detail{grid-area:detail;background:linear-gradient(180deg,var(--panel2),var(--panel));padding:18px 20px;display:flex;flex-direction:column;gap:14px}
 .detail .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.detail h2{font-family:var(--display);font-weight:400;font-size:3.4rem;line-height:1;margin:2px 0 4px}
+.detail h2{font-family:var(--display);font-weight:400;font-size:2.8rem;line-height:1;margin:2px 0 4px}
 .detail .fullname{color:var(--muted);margin:0}
 .pills{display:flex;gap:8px;flex-wrap:wrap}
 .pill{border-radius:0;padding:6px 12px;display:flex;flex-direction:column;align-items:center;min-width:58px;line-height:1.15}
@@ -141,12 +142,16 @@ header.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect
 .lbl-en.on-lh{fill:var(--on-lh)}
 .lbl-es{font-family:var(--body);text-anchor:middle;pointer-events:none}
 .oct{font-family:var(--body);font-size:10px;fill:var(--muted);text-anchor:middle}
-.tabs{grid-column:1 / -1;display:flex;border-bottom:1px solid var(--line)}
-.tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 20px;font-weight:600;color:var(--muted);margin-bottom:-1px}
+.tabs{display:flex;align-self:stretch}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:0 20px;font-weight:600;color:var(--muted)}
 .tab:hover{color:var(--text)}
-.tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--text)}
-.app.scales{grid-template-columns:minmax(0,1fr) 460px}
+.tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--amber)}
+.scalepick{grid-area:left;display:none;flex-direction:column;gap:14px;padding:16px}
+.scalepick .ctrls{flex-direction:column;margin:0}
+.scalepick select{width:100%;min-width:0}
 .app.scales .songs{display:none}
+.app.scales .scalepick{display:flex}
+.main{grid-area:main;padding:22px 24px}
 .ctrls{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
 .ctrls label{display:flex;flex-direction:column;gap:5px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .ctrls select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:0;padding:9px 12px;font:inherit;font-size:.95rem;font-weight:600;letter-spacing:0;text-transform:none;min-width:150px}
@@ -159,27 +164,31 @@ header.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect
 .chip[disabled]{opacity:.5;cursor:default}
 .row2{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 @media (max-width:1180px){
-  .app{grid-template-columns:220px minmax(0,1fr);}
-  .app.scales{grid-template-columns:minmax(0,1fr)}
-  .detail{grid-column:1 / -1;grid-row:3;position:sticky;top:0;z-index:5}
-  .songs{grid-row:4;position:static}
-  .main{grid-row:5}
+  .app{height:auto;overflow:visible;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none;grid-template-areas:"head head" "detail live" "left left" "main main"}
+  .panel{overflow:visible}
+  .songs{max-height:320px;overflow:hidden}
 }
 @media (max-width:760px){
-  .app{grid-template-columns:minmax(0,1fr);padding:16px 14px 40px;gap:18px}
-  .detail{padding:14px;gap:10px;border-radius:0}
+  .app{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "detail" "live" "left" "main";padding:8px}
+  header.brand{flex-wrap:wrap;padding:8px 12px;gap:8px 16px}
+  .hright{margin-left:0}
+  .detail{padding:14px;gap:10px}
   .detail h2{font-size:2.3rem}
-  .songs{grid-row:4}
-  .song-list{flex-direction:row;overflow-x:auto;padding-bottom:6px}
+  .song-list{flex-direction:row;overflow-x:auto;overflow-y:hidden;flex:none;padding-bottom:6px}
   .song-list li{flex:0 0 auto}
   .song-btn{border-color:var(--line);min-width:150px}
   .line{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
 }
-.live{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px}
-.live-name{font-family:var(--display);font-size:2.4rem;line-height:1;min-height:2.4rem}
-.live-msg{margin:0;color:var(--muted);font-size:.9rem}
-.live-es{margin:-4px 0 0;font-size:1.1rem;color:var(--muted)}
-.live-match{margin:0;font-weight:600}
+.live{grid-area:live;padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.live>*,.detail>*{flex-shrink:0}
+.live-top .play{white-space:nowrap;padding:8px 14px}
+.live-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px}
+.live-top .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.live-name{font-family:var(--display);font-size:2.4rem;line-height:1;height:2.4rem;white-space:nowrap;overflow:hidden}
+.live-es{margin:0;font-size:1.05rem;color:var(--muted);height:1.5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live-msg,.live-match{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live-msg{margin:0;color:var(--muted);font-size:.9rem;min-height:1.5em}
+.live-match{margin:0;font-weight:600;min-height:1.5em}
 .live-match.ok{color:var(--tonic)}
 .live-match.no{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -191,28 +200,30 @@ header.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect
     <div class="logo">
       <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect width="36" height="36" fill="var(--amber)"/><rect x="5" y="6" width="26" height="24" fill="var(--ivory)"/><rect x="14" y="6" width="1.5" height="24" fill="var(--bg)" opacity=".5"/><rect x="20.5" y="6" width="1.5" height="24" fill="var(--bg)" opacity=".5"/><rect x="11" y="6" width="6" height="14" fill="var(--bg)"/><rect x="19" y="6" width="6" height="14" fill="var(--bg)"/></svg>
       <h1>Mis acordes de piano</h1>
-      <span class="ver" title="Compilado el 2026-12-05 11:28 UTC">v1.0.5</span>
+      <span class="ver" title="Compilado el 2026-12-05 12:13 UTC">v1.0.9</span>
     </div>
+    <nav class="tabs" role="tablist" aria-label="Secciones">
+      <button class="tab" role="tab" data-tab="songs" aria-selected="true">Canciones</button>
+      <button class="tab" role="tab" data-tab="scales" aria-selected="false">Escalas</button>
+    </nav>
     <div class="hright">
       <label class="autoplay"><input type="checkbox" id="autoToggle"> Sonar al pulsar un acorde</label>
       <label class="theme"><span>Tema</span><select id="paletteSelect" aria-label="Esquema de colores"></select></label>
     </div>
   </header>
-  <nav class="tabs" role="tablist" aria-label="Secciones">
-    <button class="tab" role="tab" data-tab="songs" aria-selected="true">Canciones</button>
-    <button class="tab" role="tab" data-tab="scales" aria-selected="false">Escalas</button>
-  </nav>
 
-  <nav class="songs" aria-label="Canciones">
+  <nav class="songs panel" aria-label="Canciones">
     <h2>Canciones</h2>
     <input id="search" type="search" placeholder="Buscar canción o artista" aria-label="Buscar canción o artista">
     <select id="artistFilter" aria-label="Filtrar por artista"></select>
     <ul class="song-list" id="songList"></ul>
   </nav>
+  <nav class="scalepick panel" id="scalePick" aria-label="Elegir escala"></nav>
 
-  <main class="main" id="main"></main>
+  <main class="main panel" id="main"></main>
 
-  <aside class="detail" id="detail" aria-live="polite"></aside>
+  <aside class="detail panel" id="detail" aria-live="polite"></aside>
+  <aside class="live panel" id="live" aria-label="Lo que tocas"></aside>
 </div>
 
 <!-- Las canciones viven en songs/*.json; scripts/build.mjs las inserta aquí al compilar. -->
@@ -1600,8 +1611,7 @@ header.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect
       '<div class="legend"><span><i style="background:var(--amber)"></i>Mano derecha</span>'+(st.lh?'<span><i style="background:var(--ember)"></i>Mano izquierda (bajo)</span>':'')+'</div>'+
       '<div class="controls"><div class="seg" role="group" aria-label="Inversión">'+seg+'</div>'+
       '<div class="row"><label class="toggle"><input type="checkbox" id="lhToggle"'+(st.lh?' checked':'')+'> Mano izquierda: bajo</label>'+
-      '<button class="play" id="playBtn" type="button">▶ Escuchar</button></div></div>'+
-      '<div class="live" id="live"></div>';
+      '<button class="play" id="playBtn" type="button">▶ Escuchar</button></div></div>';
     renderLive();
   }
 
@@ -1671,7 +1681,7 @@ header.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect
     var scOpts=groups.map(function(g){return '<optgroup label="'+g+'">'+SC.filter(function(x){return x.g===g}).map(function(x){return '<option value="'+x.id+'"'+(x.id===st.scale?' selected':'')+'>'+x.name+'</option>'}).join('')+'</optgroup>'}).join('');
     var rn=notes[0];
     var h='<div class="song-head"><h2 title="'+esc(rn.es+' '+sc.name)+'">'+nice(st.root)+' '+sc.name+'</h2><p class="scale-desc">'+sc.d+'</p></div>';
-    h+='<div class="ctrls"><label>Nota inicial<select id="rootSel">'+rootOpts+'</select></label><label>Escala<select id="scaleSel">'+scOpts+'</select></label></div>';
+    document.getElementById('scalePick').innerHTML='<div class="ctrls"><label>Nota inicial<select id="rootSel">'+rootOpts+'</select></label><label>Escala<select id="scaleSel">'+scOpts+'</select></label></div>';
     h+='<div class="block"><p class="section-title" style="margin-bottom:10px">Notas</p><div class="pills">'+notes.map(function(n,i){return '<div class="pill '+(i===0?'tn':'rh')+'" title="'+n.es+'"><b>'+n.en+'</b><small>'+(i+1)+'</small></div>'}).join('')+'</div></div>';
     h+='<div class="block"><p class="section-title" style="margin-bottom:10px">Distancia entre notas</p><div class="formula">'+gaps.map(function(g){return '<b>'+g+'</b>'}).join('')+'</div><p class="scale-desc" style="margin-top:4px">T = tono, S = semitono, 1½ = tono y medio.</p></div>';
     h+='<div class="block"><p class="section-title" style="margin-bottom:10px">Teclado</p><div class="kb-wrap">'+keyboard(60,84,rest,null,{tonic:roots,names:notes,aria:'Teclado con la escala de '+nice(st.root)+' '+sc.name})+'</div><div class="legend" style="margin-top:10px"><span><i style="background:var(--tonic)"></i>Primera nota (tónica)</span><span><i style="background:var(--amber)"></i>Resto de la escala</span></div><div class="row2" style="margin-top:12px"><button class="play" id="playScale" type="button">▶ Escuchar escala</button></div></div>';
@@ -1742,43 +1752,50 @@ header.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect
   }
   function renderLive(){
     var el=document.getElementById('live');if(!el)return;
-    var h='<div class="eyebrow">Lo que tocas · teclado MIDI</div>';
-    if(!navigator.requestMIDIAccess){el.innerHTML=h+'<p class="live-msg">Este navegador no soporta MIDI. Usa Chrome o Edge.</p>';return}
-    if(!live.access){
-      el.innerHTML=h+'<div class="row"><button class="play" id="midiBtn" type="button">🎹 Conectar teclado MIDI</button></div>'+(live.msg?'<p class="live-msg">'+esc(live.msg)+'</p>':'');
-      return;
-    }
-    var ms=Object.keys(live.notes).map(Number).sort(function(a,b){return a-b});
-    var ch=parse(st.chord),sel=[];
-    if(ch){sel=ch.notes.slice();if(ch.slash&&!sel.some(function(n){return n.pc===ch.bass.pc}))sel.push(ch.bass)}
-    var selPcs=sel.map(function(n){return n.pc});
-    var pcs=[];ms.forEach(function(m){if(pcs.indexOf(m%12)<0)pcs.push(m%12)});
-    var same=!!ch&&pcs.length===selPcs.length&&pcs.every(function(p){return selPcs.indexOf(p)>=0});
-    var det=detect(ms);
-    var name=det?(same?st.chord:det.name):(ms.length===1?NAMES[ms[0]%12]:'');
-    var pn=name?parse(name):null;
-    var es=ms.length===1?pcName(ms[0]%12).es:(pn?pn.full:'');
-    if(!det&&pcs.length===2)es='Intervalo: '+INTERVALS[(Math.max.apply(null,ms)-Math.min.apply(null,ms))%12];
-    var fold=[];
-    ms.forEach(function(m){while(m>84)m-=12;while(m<48)m+=12;if(fold.indexOf(m)<0)fold.push(m)});
-    var names=pcs.map(function(p){return sel.filter(function(n){return n.pc===p})[0]||pcName(p)});
-    h+='<div class="live-name">'+(name?esc(name):(ms.length?'¿?':'—'))+'</div>';
-    if(es)h+='<p class="live-es">'+esc(es)+'</p>';
-    if(!ms.length)h+='<p class="live-msg">'+(live.dev?'Conectado: '+esc(live.dev)+'. Toca algo.':'Conectado, pero no veo ningún teclado. Enciéndelo y vuelve a cargar la página.')+'</p>';
-    else{
-      h+='<p class="live-msg">Notas: '+esc(names.map(function(n){return n.en}).join(' '))+(det||pcs.length===2?'':' · no reconozco este acorde')+'</p>';
-      if(ch){
-        if(same)h+='<p class="live-match ok">✓ Coincide con '+esc(st.chord)+'</p>';
-        else{
-          var miss=sel.filter(function(n){return pcs.indexOf(n.pc)<0}).map(function(n){return n.en});
-          var extra=pcs.filter(function(p){return selPcs.indexOf(p)<0}).map(function(p){return NAMES[p]});
-          h+='<p class="live-match no">Frente a '+esc(st.chord)+(miss.length?' · te falta: '+esc(miss.join(' ')):'')+(extra.length?' · sobra: '+esc(extra.join(' ')):'')+'</p>';
+    var top='<div class="eyebrow">Lo que tocas</div>';
+    var ms=[],pcs=[],sel=[],names=[],fold=[],name='',es='',msg='',match='',matchCls='';
+    var ch=parse(st.chord);
+    if(!navigator.requestMIDIAccess){
+      msg='Este navegador no soporta MIDI. Usa Chrome o Edge.';
+    } else if(!live.access){
+      top+='<button class="play" id="midiBtn" type="button">🎹 Conectar teclado MIDI</button>';
+      msg=live.msg||'Conecta tu teclado MIDI para ver aquí lo que tocas.';
+    } else {
+      ms=Object.keys(live.notes).map(Number).sort(function(a,b){return a-b});
+      if(ch){sel=ch.notes.slice();if(ch.slash&&!sel.some(function(n){return n.pc===ch.bass.pc}))sel.push(ch.bass)}
+      var selPcs=sel.map(function(n){return n.pc});
+      ms.forEach(function(m){if(pcs.indexOf(m%12)<0)pcs.push(m%12)});
+      var same=!!ch&&pcs.length===selPcs.length&&pcs.every(function(p){return selPcs.indexOf(p)>=0});
+      var det=detect(ms);
+      name=det?(same?st.chord:det.name):(ms.length===1?NAMES[ms[0]%12]:'');
+      var pn=name?parse(name):null;
+      es=ms.length===1?pcName(ms[0]%12).es:(pn?pn.full:'');
+      if(!det&&pcs.length===2)es='Intervalo: '+INTERVALS[(Math.max.apply(null,ms)-Math.min.apply(null,ms))%12];
+      ms.forEach(function(m){while(m>84)m-=12;while(m<48)m+=12;if(fold.indexOf(m)<0)fold.push(m)});
+      names=pcs.map(function(p){return sel.filter(function(n){return n.pc===p})[0]||pcName(p)});
+      top+='<span class="live-msg" style="min-height:0">'+(live.dev?'● '+esc(live.dev):'')+'</span>';
+      if(!ms.length){
+        msg=live.dev?'Toca algo en tu teclado.':'Conectado, pero no veo ningún teclado. Enciéndelo y vuelve a cargar la página.';
+      } else {
+        msg='Notas: '+names.map(function(n){return n.en}).join(' ')+(det||pcs.length===2?'':' · no reconozco este acorde');
+        if(ch){
+          if(same){match='✓ Coincide con '+st.chord;matchCls='ok'}
+          else{
+            var miss=sel.filter(function(n){return pcs.indexOf(n.pc)<0}).map(function(n){return n.en});
+            var extra=pcs.filter(function(p){return selPcs.indexOf(p)<0}).map(function(p){return NAMES[p]});
+            match='Frente a '+st.chord+(miss.length?' · te falta: '+miss.join(' '):'')+(extra.length?' · sobra: '+extra.join(' '):'');matchCls='no';
+          }
         }
       }
     }
-    h+='<div class="kb-wrap">'+keyboard(48,84,[],null,{tonic:fold,names:names,aria:'Teclas que estás tocando'})+'</div>';
-    h+='<div class="legend"><span><i style="background:var(--tonic)"></i>Teclas que tocas (se pliegan a este rango)</span></div>';
-    el.innerHTML=h;
+    /* todos los bloques existen siempre, con altura fija: al tocar solo cambia su contenido */
+    el.innerHTML='<div class="live-top">'+top+'</div>'+
+      '<div class="live-name">'+(name?esc(name):(ms.length?'¿?':'—'))+'</div>'+
+      '<p class="live-es">'+esc(es)+'</p>'+
+      '<div class="kb-wrap">'+keyboard(48,84,[],null,{tonic:fold,names:names,aria:'Teclas que estás tocando'})+'</div>'+
+      '<div class="legend"><span><i style="background:var(--tonic)"></i>Teclas que tocas (se pliegan a este rango)</span></div>'+
+      '<p class="live-msg" title="'+esc(msg)+'">'+esc(msg)+'</p>'+
+      '<p class="live-match '+matchCls+'" title="'+esc(match)+'">'+esc(match)+'</p>';
   }
   function onMidi(ev){
     var d=ev.data;if(!d||d.length<2)return;
