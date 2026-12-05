@@ -2,17 +2,17 @@
   "id": "wood-and-wire",
   "title": "Wood and Wire",
   "artist": "Thrice",
-  "key": "Mi menor / Em",
-  "note": "Por confirmar: las fuentes no coinciden. Esta es la transcripción que sigue la forma de los acordes en guitarra; el grupo afina un tono más grave, así que en el disco suena más grave.",
+  "key": "Re menor / Dm",
+  "note": "Versión del disco: suena un tono más grave que la transcripción de guitarra en Em (el grupo afina un tono abajo), así que todos los acordes están bajados un tono. Por confirmar con el oído.",
   "sections": [
     {
       "name": "Intro y estrofa",
       "lines": [
         [
-          "Em",
-          "D",
-          "Em",
-          "Em"
+          "Dm",
+          "C",
+          "Dm",
+          "Dm"
         ]
       ]
     },
@@ -20,13 +20,13 @@
       "name": "Estribillo",
       "lines": [
         [
-          "C",
-          "Em"
+          "Bb",
+          "Dm"
         ],
         [
-          "C",
-          "Em",
-          "D"
+          "Bb",
+          "Dm",
+          "C"
         ]
       ]
     },
@@ -34,11 +34,11 @@
       "name": "Final",
       "lines": [
         [
-          "B7",
-          "C",
-          "Em",
-          "C",
-          "Em"
+          "A7",
+          "Bb",
+          "Dm",
+          "Bb",
+          "Dm"
         ]
       ]
     }
