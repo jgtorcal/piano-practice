@@ -103,7 +103,7 @@ header.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect
 .card .notes{font-size:.8rem;color:var(--muted);text-align:right}
 .card svg{width:100%;height:auto;display:block}
 /* panel de detalle */
-.detail{grid-area:detail;background:linear-gradient(180deg,var(--panel2),var(--panel));padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.detail{grid-area:detail;background:linear-gradient(180deg,var(--panel2),var(--panel));padding:14px 20px;display:flex;flex-direction:column;gap:12px}
 .detail .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .detail h2{font-family:var(--display);font-weight:400;font-size:2.8rem;line-height:1;margin:2px 0 4px}
 .detail .fullname{color:var(--muted);margin:0}
@@ -179,12 +179,18 @@ header.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect
   .song-btn{border-color:var(--line);min-width:150px}
   .line{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
 }
-.live{grid-area:live;padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.live{grid-area:live;padding:12px 20px;display:flex;flex-direction:column;gap:6px}
 .live>*,.detail>*{flex-shrink:0}
-.live-top .play{white-space:nowrap;padding:8px 14px}
-.live-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px}
-.live-top .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.live-name{font-family:var(--display);font-size:2.4rem;line-height:1;height:2.4rem;white-space:nowrap;overflow:hidden}
+.live-top{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live-dev{display:flex;align-items:center;gap:10px;min-height:36px;color:var(--muted);font-size:.92rem}
+.live-dev .play{white-space:nowrap;padding:8px 14px}
+.live-dev .dot{color:var(--tonic)}
+/* acordes de la pantalla que coinciden con lo que se toca */
+.chip.played{background:var(--tonic);border-color:var(--tonic);color:var(--on-tonic);box-shadow:0 0 0 2px var(--tonic),0 0 16px var(--tonic)}
+.chip.played .en,.chip.played .es,.chip.played .rom{color:var(--on-tonic)}
+.card.played{border-color:var(--tonic);box-shadow:0 0 0 2px var(--tonic),0 0 16px var(--tonic);background:var(--panel2)}
+.card.played .sym{color:var(--tonic)}
+.live-name{font-family:var(--display);font-size:2.1rem;line-height:1;height:2.1rem;white-space:nowrap;overflow:hidden}
 .live-es{margin:0;font-size:1.05rem;color:var(--muted);height:1.5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .live-msg,.live-match{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .live-msg{margin:0;color:var(--muted);font-size:.9rem;min-height:1.5em}
@@ -200,7 +206,7 @@ header.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect
     <div class="logo">
       <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect width="36" height="36" fill="var(--amber)"/><rect x="5" y="6" width="26" height="24" fill="var(--ivory)"/><rect x="14" y="6" width="1.5" height="24" fill="var(--bg)" opacity=".5"/><rect x="20.5" y="6" width="1.5" height="24" fill="var(--bg)" opacity=".5"/><rect x="11" y="6" width="6" height="14" fill="var(--bg)"/><rect x="19" y="6" width="6" height="14" fill="var(--bg)"/></svg>
       <h1>Mis acordes de piano</h1>
-      <span class="ver" title="Compilado el 2026-12-05 12:13 UTC">v1.0.9</span>
+      <span class="ver" title="Compilado el 2026-12-05 12:18 UTC">v1.0.11</span>
     </div>
     <nav class="tabs" role="tablist" aria-label="Secciones">
       <button class="tab" role="tab" data-tab="songs" aria-selected="true">Canciones</button>
@@ -1581,8 +1587,9 @@ header.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect
       sec.lines.forEach(function(l){h+='<div class="line">'+l.map(chipHtml).join('')+'</div>'});
       h+='</div>';
     });
-    h+='</div><div class="block"><p class="section-title" style="margin-bottom:8px">Acordes de esta canción</p><div class="legend" style="margin-bottom:12px"><span><i style="background:var(--ember)"></i>Mano izquierda · bajo</span><span><i style="background:var(--amber)"></i>Mano derecha · acorde</span></div><div class="cards">'+songChords(s).map(cardHtml).join('')+'</div></div>';
+    h+='</div><div class="block"><p class="section-title" style="margin-bottom:8px">Acordes de esta canción</p><div class="legend" style="margin-bottom:12px"><span><i style="background:var(--ember)"></i>Mano izquierda · bajo</span><span><i style="background:var(--amber)"></i>Mano derecha · acorde</span><span><i style="background:var(--tonic)"></i>Lo que estás tocando</span></div><div class="cards">'+songChords(s).map(cardHtml).join('')+'</div></div>';
     document.getElementById('main').innerHTML=h;
+    markPlayed();
   }
 
   function renderDetail(){
@@ -1692,6 +1699,7 @@ header.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect
       h+='<div class="block"><p class="scale-desc">Esta escala tiene menos de siete notas, así que no genera acordes propios por grados.</p></div>';
     }
     document.getElementById('main').innerHTML=h;
+    markPlayed();
   }
   function ensureScaleChord(){
     var cs=scaleChords();
@@ -1750,15 +1758,33 @@ header.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect
     if(!best)return null;
     return {name:NAMES[best.r]+best.q+(best.r!==bass?'/'+NAMES[bass]:'')};
   }
+  /* marca en la pantalla (canción o escala) los acordes que coinciden con las notas pulsadas */
+  function markPlayed(){
+    var ms=Object.keys(live.notes).map(Number),pcs=[];
+    ms.forEach(function(m){if(pcs.indexOf(m%12)<0)pcs.push(m%12)});
+    var els=Array.prototype.slice.call(document.querySelectorAll('[data-chord]')),hit={};
+    if(pcs.length>=2){
+      var bass=Math.min.apply(null,ms)%12,cand=[],withBass=[];
+      els.forEach(function(el){
+        var sym=el.getAttribute('data-chord'),ch=parse(sym);if(!ch)return;
+        var cp=ch.notes.map(function(n){return n.pc});
+        if(ch.slash&&cp.indexOf(ch.bass.pc)<0)cp.push(ch.bass.pc);
+        if(cp.length!==pcs.length||!pcs.every(function(p){return cp.indexOf(p)>=0}))return;
+        cand.push(sym);if(ch.bass.pc===bass)withBass.push(sym);
+      });
+      (withBass.length?withBass:cand).forEach(function(sym){hit[sym]=1});
+    }
+    els.forEach(function(el){el.classList.toggle('played',!!hit[el.getAttribute('data-chord')])});
+  }
   function renderLive(){
     var el=document.getElementById('live');if(!el)return;
-    var top='<div class="eyebrow">Lo que tocas</div>';
+    var dev='';
     var ms=[],pcs=[],sel=[],names=[],fold=[],name='',es='',msg='',match='',matchCls='';
     var ch=parse(st.chord);
     if(!navigator.requestMIDIAccess){
       msg='Este navegador no soporta MIDI. Usa Chrome o Edge.';
     } else if(!live.access){
-      top+='<button class="play" id="midiBtn" type="button">🎹 Conectar teclado MIDI</button>';
+      dev='<button class="play" id="midiBtn" type="button">🎹 Conectar teclado MIDI</button>';
       msg=live.msg||'Conecta tu teclado MIDI para ver aquí lo que tocas.';
     } else {
       ms=Object.keys(live.notes).map(Number).sort(function(a,b){return a-b});
@@ -1773,7 +1799,7 @@ header.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect
       if(!det&&pcs.length===2)es='Intervalo: '+INTERVALS[(Math.max.apply(null,ms)-Math.min.apply(null,ms))%12];
       ms.forEach(function(m){while(m>84)m-=12;while(m<48)m+=12;if(fold.indexOf(m)<0)fold.push(m)});
       names=pcs.map(function(p){return sel.filter(function(n){return n.pc===p})[0]||pcName(p)});
-      top+='<span class="live-msg" style="min-height:0">'+(live.dev?'● '+esc(live.dev):'')+'</span>';
+      dev=live.dev?'<span class="dot">●</span> '+esc(live.dev):'Sin teclado detectado';
       if(!ms.length){
         msg=live.dev?'Toca algo en tu teclado.':'Conectado, pero no veo ningún teclado. Enciéndelo y vuelve a cargar la página.';
       } else {
@@ -1789,13 +1815,15 @@ header.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect
       }
     }
     /* todos los bloques existen siempre, con altura fija: al tocar solo cambia su contenido */
-    el.innerHTML='<div class="live-top">'+top+'</div>'+
+    el.innerHTML='<div class="live-top">Lo que tocas · teclado MIDI</div>'+
+      '<div class="live-dev">'+dev+'</div>'+
       '<div class="live-name">'+(name?esc(name):(ms.length?'¿?':'—'))+'</div>'+
       '<p class="live-es">'+esc(es)+'</p>'+
       '<div class="kb-wrap">'+keyboard(48,84,[],null,{tonic:fold,names:names,aria:'Teclas que estás tocando'})+'</div>'+
       '<div class="legend"><span><i style="background:var(--tonic)"></i>Teclas que tocas (se pliegan a este rango)</span></div>'+
       '<p class="live-msg" title="'+esc(msg)+'">'+esc(msg)+'</p>'+
       '<p class="live-match '+matchCls+'" title="'+esc(match)+'">'+esc(match)+'</p>';
+    markPlayed();
   }
   function onMidi(ev){
     var d=ev.data;if(!d||d.length<2)return;
