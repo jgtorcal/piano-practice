@@ -369,6 +369,7 @@ header.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect
     var html=list.map(function(s){
       return '<li><button class="song-btn" data-song="'+esc(s.id)+'" aria-current="'+(s.id===st.song)+'"><span class="ar">'+esc(s.artist)+'</span><b>'+esc(s.title)+'</b></button></li>';
     }).join('');
+    try{localStorage.setItem('acordes-filtro',JSON.stringify({artist:st.artist,q:st.q,song:st.song}))}catch(e){}
     document.getElementById('songList').innerHTML=html||'<li style="color:var(--muted);padding:8px 4px">Sin resultados</li>';
   }
 
@@ -717,7 +718,17 @@ header.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect
   st.auto=false;try{st.auto=localStorage.getItem('acordes-auto')==='1'}catch(x){}
   document.getElementById('autoToggle').checked=st.auto;
   applyPal(pal);
-  selectSong(songs[0].id);
+  /* se recuerdan el filtro, la búsqueda y la canción elegida entre recargas */
+  var first=songs[0].id;
+  try{
+    var sv=JSON.parse(localStorage.getItem('acordes-filtro')||'null');
+    if(sv){
+      if(typeof sv.q==='string'){st.q=sv.q;document.getElementById('search').value=sv.q}
+      if(typeof sv.artist==='string'&&songs.some(function(x){return x.artist===sv.artist}))st.artist=sv.artist;
+      if(songs.some(function(x){return x.id===sv.song}))first=sv.song;
+    }
+  }catch(e){}
+  selectSong(first);
 })();
 </script>
 </body>
